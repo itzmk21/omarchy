@@ -35,20 +35,20 @@ fi
 yay -Syyu --noconfirm
 
 # Read packages
-mapfile -t packages < <(
+mapfile -t yaypackages < <(
   grep -v '^#' "$PACKAGE_FILE" | grep -v '^$'
 )
 
 # Reset failed packages file
 : >"$FAILED_FILE"
 
-total=${#packages[@]}
+total=${#yaypackages[@]}
 count=0
 
 echo "Starting installation of $total packages..."
 
 # Install packages individually
-for package in "${packages[@]}"; do
+for package in "${yaypackages[@]}"; do
   ((count += 1))
 
   echo

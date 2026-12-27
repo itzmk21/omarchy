@@ -54,7 +54,7 @@ for package in "${yaypackages[@]}"; do
   echo
   echo "[$count/$total] Installing $package"
 
-  if yay -S --needed --noconfirm "$package"; then
+  if yay -S --needed --noconfirm --answerdiff=None --answerclean=None --answeredit=None --answerugrade=None --noremovemake "$package"; then
     echo "SUCCESS: $package"
   else
     echo "FAILED: $package"

@@ -37,6 +37,7 @@ eza
 fastfetch
 fcitx5-gtk
 fcitx5-qt
+fd
 ffmpegthumbnailer
 fish
 flashrom
@@ -177,6 +178,7 @@ wiremix
 wireshark-qt
 woff2-font-awesome
 wtype
+wl-clipboard
 xdg-terminal-exec
 xmlstarlet
 xorg-xset

@@ -772,7 +772,6 @@ nvim
 nwg-displays
 obsidian
 ocl-icd
-walker
 oniguruma
 openal
 opencore-amr
@@ -1106,7 +1105,6 @@ vulkan-radeon
 walker
 wavpack
 waybar
-wayfreeze
 wayland
 wayland-protocols
 webkit2gtk-4.1
@@ -1123,7 +1121,6 @@ wireshark-qt
 wl-clipboard
 woff2
 woff2-font-awesome
-wttrbar
 wtype
 x264
 x265

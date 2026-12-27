@@ -1,3 +1,4 @@
+mkdir -p ~/.cache
 cd ~/.cache
 git clone https://aur.archlinux.org/yay.git
 cd yay

@@ -1163,9 +1163,6 @@ xournalpp
 xvidcore
 xxhash
 xz
-yaru-icon-theme
-yay
-yay-debug
 yazi
 yq
 yt-dlp
@@ -1178,7 +1175,6 @@ zip
 zix
 zlib
 zlib-ng
-zoom
 zoxide
 zram-generator
 zstd

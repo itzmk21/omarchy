@@ -2,6 +2,7 @@ cd ~/.cache
 git clone https://aur.archlinux.org/yay.git
 cd yay
 makepkg -si
+yay -Syyu
 
-mapfile -t yaypackages < <(grep -v '^#' "$OMARCHY_INSTALL/yay.packages" | grep -v '^$')
-yay -S --needed "${yaypackages[@]}"
+mapfile -t packages < <(grep -v '^#' "$OMARCHY_INSTALL/yay.packages" | grep -v '^$')
+yay -S --needed "${packages[@]}"

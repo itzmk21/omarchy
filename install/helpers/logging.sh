@@ -67,26 +67,25 @@ stop_install_log() {
 
 run_logged() {
   local script="$1"
-  local command
   local exit_code
 
   export CURRENT_SCRIPT="$script"
 
-  echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting: $script" >>"$OMARCHY_INSTALL_LOG_FILE"
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting: $script" \
+    >>"$OMARCHY_INSTALL_LOG_FILE"
 
-  printf -v command 'bash %q' "$script"
-
-  if script -qefc "$command" /dev/null 2>&1 | tee -a "$OMARCHY_INSTALL_LOG_FILE"; then
-    exit_code=0
-  else
-    exit_code=${PIPESTATUS[0]}
-  fi
+  set +e
+  bash "$script" 2>&1 | tee -a "$OMARCHY_INSTALL_LOG_FILE"
+  exit_code=${PIPESTATUS[0]}
+  set -e
 
   if [ "$exit_code" -eq 0 ]; then
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Completed: $script" >>"$OMARCHY_INSTALL_LOG_FILE"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Completed: $script" \
+      >>"$OMARCHY_INSTALL_LOG_FILE"
     unset CURRENT_SCRIPT
   else
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Failed: $script (exit code: $exit_code)" >>"$OMARCHY_INSTALL_LOG_FILE"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Failed: $script (exit code: $exit_code)" \
+      >>"$OMARCHY_INSTALL_LOG_FILE"
   fi
 
   return "$exit_code"

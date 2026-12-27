@@ -67,16 +67,19 @@ stop_install_log() {
 
 run_logged() {
   local script="$1"
+  local command
+  local exit_code
 
   export CURRENT_SCRIPT="$script"
 
   echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting: $script" >>"$OMARCHY_INSTALL_LOG_FILE"
 
-  # Show output normally while also saving it to the log
-  if bash -c "source '$script'" </dev/null 2>&1 | tee -a "$OMARCHY_INSTALL_LOG_FILE"; then
-    local exit_code=0
+  printf -v command 'bash %q' "$script"
+
+  if script -qefc "$command" /dev/null 2>&1 | tee -a "$OMARCHY_INSTALL_LOG_FILE"; then
+    exit_code=0
   else
-    local exit_code=${PIPESTATUS[0]}
+    exit_code=${PIPESTATUS[0]}
   fi
 
   if [ "$exit_code" -eq 0 ]; then

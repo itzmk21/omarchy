@@ -19,7 +19,7 @@ echo -e "\n$ansi_art\n"
 
 sudo pacman -Syu --noconfirm --needed git
 
-# Use custom repo if specified, otherwise default to basecamp/omarchy
+# Use custom repo if specified, otherwise default to itzmk21/omarchy
 OMARCHY_REPO="${OMARCHY_REPO:-itzmk21/omarchy}"
 
 echo -e "\nCloning Omarchy from: https://github.com/${OMARCHY_REPO}.git"

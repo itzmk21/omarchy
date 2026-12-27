@@ -6,4 +6,4 @@ makepkg -si
 yay -Syyu
 
 mapfile -t packages < <(grep -v '^#' "$OMARCHY_INSTALL/yay.packages" | grep -v '^$')
-yay -S --needed "${packages[@]}"
+yay -S --needed --noconfirm "${packages[@]}"

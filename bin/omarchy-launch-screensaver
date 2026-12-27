@@ -2,6 +2,9 @@
 
 # Launch the Omarchy screensaver in the default terminal on the system with the correct font configuration.
 
+# Run a command through Hyprland (Lua syntax)
+hypr_exec() { hyprctl dispatch "hl.dsp.exec_cmd([[$*]])"; }
+
 # Exit early if we don't have the tte show
 if ! command -v tte &>/dev/null; then
   exit 1
@@ -22,24 +25,24 @@ focused=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true).name')
 terminal=$(xdg-terminal-exec --print-id)
 
 for m in $(hyprctl monitors -j | jq -r '.[] | .name'); do
-  hyprctl dispatch focusmonitor $m
+  hyprctl dispatch "hl.dsp.focus({ monitor = '$m' })"
 
   case $terminal in
   *Alacritty*)
-    hyprctl dispatch exec -- \
+    hypr_exec \
       alacritty --class=org.omarchy.screensaver \
       --config-file ~/.local/share/omarchy/default/alacritty/screensaver.toml \
       -e omarchy-cmd-screensaver
     ;;
   *ghostty*)
-    hyprctl dispatch exec -- \
+    hypr_exec \
       ghostty --class=org.omarchy.screensaver \
       --config-file=~/.local/share/omarchy/default/ghostty/screensaver \
       --font-size=18 \
       -e omarchy-cmd-screensaver
     ;;
   *kitty*)
-    hyprctl dispatch exec -- \
+    hypr_exec \
       kitty --class=org.omarchy.screensaver \
       --override font_size=18 \
       --override window_padding_width=0 \
@@ -51,4 +54,4 @@ for m in $(hyprctl monitors -j | jq -r '.[] | .name'); do
   esac
 done
 
-hyprctl dispatch focusmonitor $focused
+hyprctl dispatch "hl.dsp.focus({ monitor = '$focused' })"

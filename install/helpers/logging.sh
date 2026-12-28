@@ -50,7 +50,7 @@ stop_install_log() {
       OMARCHY_MINS=$((OMARCHY_DURATION / 60))
       OMARCHY_SECS=$((OMARCHY_DURATION % 60))
 
-      echo "Omarchy:     ${OMARCHY_MINS}m ${OMARCHY_SECS}s" >>"$OMARCHY_INSTALL_LOG_FILE"
+      echo "Total:     ${OMARCHY_MINS}m ${OMARCHY_SECS}s" >>"$OMARCHY_INSTALL_LOG_FILE"
 
       if [ -n "$ARCH_DURATION" ]; then
         TOTAL_DURATION=$((ARCH_DURATION + OMARCHY_DURATION))
